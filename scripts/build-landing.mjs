@@ -7,7 +7,7 @@ import path from "node:path";
 const out = path.resolve("dist-landing"), tmp = path.resolve("dist-prerender");
 // Vercel sets this to the project's production domain. Set SITE_URL to override it.
 const host = process.env.VERCEL_PROJECT_PRODUCTION_URL;
-const site = (process.env.SITE_URL ?? (host ? `https://${host}` : "https://pc-election.vercel.app")).replace(/\/$/, "");
+const site = (process.env.SITE_URL ?? (host ? `https://${host}` : "http://localhost:4173")).replace(/\/$/, "");
 
 await build({ mode: "landing" });
 await build({ mode: "landing", logLevel: "warn", publicDir: false, build: { ssr: "src/landing/prerender.tsx", outDir: tmp, emptyOutDir: true, rollupOptions: { input: "src/landing/prerender.tsx" } } });
