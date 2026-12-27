@@ -1,0 +1,43 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --ground: 226 240 251; --panel: 255 255 255; --well: 240 247 253; --ink: 23 21 59; --soft: 84 83 124; --line: 200 219 235; --edge: 178 202 222;
+    --blue: 36 56 201; --blue-deep: 20 32 130; --blue-text: 36 56 201; --tomato: 206 54 32; --leaf: 22 122 68;
+    --limb: #17153b; color-scheme: light;
+  }
+  .dark {
+    --ground: 17 16 43; --panel: 29 28 66; --well: 23 22 54; --ink: 243 242 255; --soft: 178 177 220; --line: 56 54 110; --edge: 11 10 30;
+    --blue: 76 96 245; --blue-deep: 40 53 168; --blue-text: 158 172 255; --tomato: 255 122 99; --leaf: 84 205 137;
+    --limb: #8d8ad6; color-scheme: dark;
+  }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body { @apply bg-ground font-sans text-[17px] leading-relaxed text-ink antialiased; }
+  h1, h2, h3, h4 { @apply font-display font-bold leading-[1.1]; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  :focus-visible { outline: 3px solid rgb(var(--blue-text)); outline-offset: 2px; }
+  * { border-color: rgb(var(--line)); }
+  button { touch-action: manipulation; }
+}
+
+@layer components {
+  /* One rule for depth: things you can press stand up from the table, everything else lies flat. */
+  .key { @apply relative inline-flex select-none items-center justify-center gap-2 rounded-2xl font-display font-bold; --d: 5px; box-shadow: 0 var(--d) 0 var(--key-edge, rgb(var(--edge))); margin-bottom: var(--d); transition: transform .08s, box-shadow .08s, filter .15s; }
+  .key:hover:not(:disabled) { filter: brightness(1.05); }
+  .key:active:not(:disabled), .key[data-on="true"] { transform: translateY(calc(var(--d) - 1px)); box-shadow: 0 1px 0 var(--key-edge, rgb(var(--edge))); }
+  .key:disabled { @apply cursor-not-allowed opacity-50; }
+  .tile { @apply rounded-tile border-2 border-line bg-panel; }
+  .field { @apply w-full rounded-xl border-2 border-line bg-well px-3.5 py-2.5 text-ink placeholder:text-soft/70 focus:border-blue-text focus:outline-none; }
+  input[type="file"]::file-selector-button { @apply mr-3 cursor-pointer rounded-xl border-2 border-solid border-line bg-panel px-4 py-1.5 font-display font-bold text-ink; }
+  .tnum { font-variant-numeric: tabular-nums; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+@media print {
+  body { background: #fff; color: #000; }
+  .no-print { display: none !important; }
+}

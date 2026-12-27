@@ -1,0 +1,14 @@
+services:
+  votecrown:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "${PORT:-3000}:3000"
+    environment:
+      # Set to "true" only when a reverse proxy (Caddy, nginx, Traefik) sits in front.
+      TRUST_PROXY: "${TRUST_PROXY:-false}"
+    volumes:
+      - votecrown-data:/data
+
+volumes:
+  votecrown-data:
