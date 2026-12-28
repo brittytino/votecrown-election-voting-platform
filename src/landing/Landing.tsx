@@ -177,7 +177,7 @@ export default function Landing() {
         <Sheet />
         <Host />
       </main>
-      <footer className="mx-auto flex max-w-[1440px] flex-wrap justify-between gap-3 px-5 py-8 sm:px-[clamp(20px,4.5vw,72px)]"><span>{PRODUCT} is free software under the MIT licence.</span><span>No cookies, no trackers. Your moves stay in this browser.</span></footer>
+      <footer className="mx-auto flex max-w-[1440px] flex-wrap justify-between gap-3 px-5 py-8 sm:px-[clamp(20px,4.5vw,72px)]"><span>{PRODUCT} is free software under the MIT licence, made by <a className="underline" href="https://tinobritty.in">Tino Britty</a>.</span><span>No cookies, no trackers. Your moves stay in this browser.</span></footer>
     </div>
   );
 }
